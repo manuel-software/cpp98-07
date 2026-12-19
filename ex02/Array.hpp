@@ -14,6 +14,7 @@
 # define __ARRAY_H__
 
 # include <iostream>
+# include <cstddef>
 
 # define LOG(x) std::cout << x << std::endl
 # define ERROR(x) std::cerr << x << std::endl
@@ -32,10 +33,10 @@ public:
 		virtual const char*	what( void ) const throw();
 	};
 
-	Array<T>( void );
-	Array<T>( unsigned int n );
-	Array<T>( Array<T> const & src );
-	~Array<T>( void );
+	Array( void );
+	Array( unsigned int n );
+	Array( Array<T> const & src );
+	~Array( void );
 	Array<T> &		operator = ( Array<T> const & rhs );
 
 	T &				operator [] ( int index ) const;
@@ -58,13 +59,13 @@ const char*	Array<T>::OutOfBoundsException::what( void ) const throw()
 
 /* Constructors */
 template< typename T >
-Array<T>::Array( void ) : n(0), ptr(new T[0]) { /* no-op */ }
+Array<T>::Array( void ) : n(0), ptr(NULL) { /* no-op */ }
 
 template< typename T >
 Array<T>::Array( unsigned int n ) : n(n), ptr(new T[n]) { /* no-op */ }
 
 template< typename T >
-Array<T>::Array( Array<T> const & src ) { *this = src; }
+Array<T>::Array( Array<T> const & src ) : n(0), ptr(NULL) { *this = src; }
 
 /* Destructor */
 template< typename T >
@@ -82,7 +83,7 @@ Array<T> &	Array<T>::operator = ( Array<T> const & rhs )
 		ptr = new T[n];
 
 		T *	copiedPtr = rhs.getPtr();
-		for (uint i = 0; i < n; i++)
+		for (unsigned int i = 0; i < n; i++)
 			ptr[i] = copiedPtr[i];
 	}
 	return *this;
@@ -111,7 +112,7 @@ std::ostream &	operator << ( std::ostream & o, Array<T> const & array )
 	o << "[ ";
 
 	if (array.size()) {
-		uint i = 0;
+		unsigned int i = 0;
 		for (; i < array.size() - 1; i++)
 			o << array[i] << ", ";
 		o << array[i];
