@@ -62,7 +62,7 @@ template< typename T >
 Array<T>::Array( void ) : n(0), ptr(NULL) { /* no-op */ }
 
 template< typename T >
-Array<T>::Array( unsigned int n ) : n(n), ptr(new T[n]) { /* no-op */ }
+Array<T>::Array( unsigned int n ) : n(n), ptr(new T[n]()) { /* no-op */ }
 
 template< typename T >
 Array<T>::Array( Array<T> const & src ) : n(0), ptr(NULL) { *this = src; }
