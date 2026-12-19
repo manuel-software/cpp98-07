@@ -82,7 +82,7 @@ Array<T> &	Array<T>::operator = ( Array<T> const & rhs )
 		ptr = new T[n];
 
 		T *	copiedPtr = rhs.getPtr();
-		for (uint i = 0; i < n; i++)
+		for (unsigned int i = 0; i < n; i++)
 			ptr[i] = copiedPtr[i];
 	}
 	return *this;
@@ -111,7 +111,7 @@ std::ostream &	operator << ( std::ostream & o, Array<T> const & array )
 	o << "[ ";
 
 	if (array.size()) {
-		uint i = 0;
+		unsigned int i = 0;
 		for (; i < array.size() - 1; i++)
 			o << array[i] << ", ";
 		o << array[i];
